@@ -84,12 +84,20 @@ const i18n = {
 
     /* Projects */
     "projects.title": "Proyectos",
+    "projects.subtitle": "Selección de proyectos — usa los filtros para ver un solo tipo.",
+    "projects.filter_all": "Todos",
+    "projects.filter_professional": "Profesional",
+    "projects.filter_academic": "Académico",
+    "projects.filter_personal": "Personal",
     "projects.category_professional": "Proyectos Profesionales",
     "projects.category_academic": "Proyectos Académicos",
     "projects.category_personal": "Proyectos Personales",
     "projects.github": "GitHub",
     "projects.itchio": "itch.io",
     "projects.view": "Ver proyecto",
+    "projects.read_more": "Leer más",
+    "projects.read_less": "Leer menos",
+    "projects.empty": "No hay proyectos en esta categoría.",
 
     /* Speaking */
     "speaking.title": "Ponencias Públicas",
@@ -197,12 +205,20 @@ const i18n = {
 
     /* Projects */
     "projects.title": "Projects",
+    "projects.subtitle": "A selection of projects — use the filters to see a single type.",
+    "projects.filter_all": "All",
+    "projects.filter_professional": "Professional",
+    "projects.filter_academic": "Academic",
+    "projects.filter_personal": "Personal",
     "projects.category_professional": "Professional Projects",
     "projects.category_academic": "Academic Projects",
     "projects.category_personal": "Personal Projects",
     "projects.github": "GitHub",
     "projects.itchio": "itch.io",
     "projects.view": "View project",
+    "projects.read_more": "Read more",
+    "projects.read_less": "Read less",
+    "projects.empty": "No projects in this category.",
 
     /* Speaking */
     "speaking.title": "Public Speaking",
