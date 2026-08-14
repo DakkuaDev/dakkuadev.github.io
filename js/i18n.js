@@ -84,7 +84,6 @@ const i18n = {
 
     /* Projects */
     "projects.title": "Proyectos",
-    "projects.subtitle": "Selección de proyectos — usa los filtros para ver un solo tipo.",
     "projects.filter_all": "Todos",
     "projects.filter_professional": "Profesional",
     "projects.filter_academic": "Académico",
@@ -205,7 +204,6 @@ const i18n = {
 
     /* Projects */
     "projects.title": "Projects",
-    "projects.subtitle": "A selection of projects — use the filters to see a single type.",
     "projects.filter_all": "All",
     "projects.filter_professional": "Professional",
     "projects.filter_academic": "Academic",

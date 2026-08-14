@@ -53,7 +53,7 @@
 		.timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; 
 			width: 2px; background: #3639AE; opacity: 0.3; }
 		.timeline-item { position: relative; margin-bottom: 40px; padding-left: 20px; }
-		.timeline-item::before { content: ''; position: absolute; left: -26px; top: 6px; 
+		.timeline-item::before { content: ''; position: absolute; left: -28px; top: 6px; 
 			width: 14px; height: 14px; border-radius: 50%; background: #3639AE; border: 3px solid #fff; 
 			box-shadow: 0 0 0 2px #3639AE; }
 		.timeline-company { font-size: 18px; font-weight: 600; color: #262F5A; margin-bottom: 2px; }
@@ -161,7 +161,7 @@
 			.project-description { font-size: 13px; line-height: 1.65; }
 			.timeline { padding-left: 22px; }
 			.timeline-item { padding-left: 14px; margin-bottom: 30px; }
-			.timeline-item::before { left: -22px; }
+			.timeline-item::before { left: -20px; }
 			.timeline-company { font-size: 16px; line-height: 1.4; }
 			.timeline-role { font-size: 13px; }
 			.timeline-desc { font-size: 13px; line-height: 1.7; }
@@ -170,7 +170,6 @@
 			.about-wrapper .mb25 { margin-bottom: 16px; }
 			.blog-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
 			.blog-card { padding: 20px; }
-			.avatar-img { max-height: 260px; object-fit: cover; }
 		}
 
 		@media (max-width: 480px) {
@@ -381,7 +380,6 @@
 					<div class="page-title pad-bottom-30">
 						<h1><b data-i18n="projects.title">Proyectos</b></h1>
 					</div>
-					<p class="section-subtitle" data-i18n="projects.subtitle">Selección de proyectos — usa los filtros para ver un solo tipo.</p>
 				</div>
 			</div>
 			<div class="row">
@@ -467,6 +465,8 @@
 							<div class="slide"><img src="images/myPics/ponencia-grupo.jpg" alt="Foto grupal evento"></div>
 							<div class="slide"><img src="images/myPics/ponencia-vr-workshop.jpg" alt="Taller VR Cruz Roja"></div>
 							<div class="slide"><img src="images/myPics/ponencia-presentacion.jpg" alt="Presentación en aula"></div>
+							<div class="slide"><img src="images/myPics/ponencia-ggj-legal.jpg" alt="Charla GGJ: aspectos legales"></div>
+							<div class="slide"><img src="images/myPics/ponencia-ggj-grupo.jpg" alt="Foto grupo Global Game Jam 2026"></div>
 						</div>
 						<button class="carousel-arrow next" onclick="scrollCarousel(1)">›</button>
 						<div class="carousel-dots" id="carouselDots">
@@ -476,6 +476,8 @@
 							<button class="dot" onclick="goToSlide(3)"></button>
 							<button class="dot" onclick="goToSlide(4)"></button>
 							<button class="dot" onclick="goToSlide(5)"></button>
+							<button class="dot" onclick="goToSlide(6)"></button>
+							<button class="dot" onclick="goToSlide(7)"></button>
 						</div>
 					</div>
 				</div>
@@ -509,6 +511,7 @@
 							<div class="timeline-company" data-i18n="events.ggj26">Global Game Jam Asturias 2026</div>
 							<div class="timeline-date" data-i18n="events.ggj26_loc">Oviedo, Asturias</div>
 							<ul class="timeline-desc list-unstyled">
+								<li><a href="https://globalgamejam.org/group/31160/games" target="_blank" style="color:#3639AE;">Juegos GGJ 2026 →</a></li>
 								<li><a href="https://www.instagram.com/gamedevs.asturias/" target="_blank" style="color:#3639AE;">@gamedevs.asturias</a></li>
 							</ul>
 						</div>
@@ -650,6 +653,9 @@
 		function goToSlide(idx) {
 			const slideWidth = carousel.children[0]?.offsetWidth || 1;
 			carousel.scrollTo({ left: idx * slideWidth, behavior: 'smooth' });
+			// Manual navigation: reset the auto-advance timer so it can't
+			// fire while the user is already moving (no double-jump).
+			resetAuto();
 		}
 
 		function scrollCarousel(dir) {
@@ -659,7 +665,8 @@
 			goToSlide(Math.max(0, Math.min(idx, max)));
 		}
 
-		// Auto-advance every 4 seconds, reset on manual interaction
+		// Auto-advance every 4 seconds, but ONLY when the carousel is settled
+		// (not mid-scroll). Resets on any manual interaction.
 		function startAuto() {
 			stopAuto();
 			autoInterval = setInterval(() => {
@@ -670,11 +677,12 @@
 			}, 4000);
 		}
 		function stopAuto() { clearInterval(autoInterval); }
+		function resetAuto() { stopAuto(); startAuto(); }
 
 		carousel.addEventListener('scroll', updateDots);
 		carousel.addEventListener('touchstart', stopAuto);
 		carousel.addEventListener('touchend', startAuto);
-		dots.forEach(d => d.addEventListener('click', stopAuto));
+		dots.forEach(d => d.addEventListener('click', resetAuto));
 		startAuto();
 
 		// Render projects on init (i18n.js handles re-render on language switch)

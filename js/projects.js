@@ -42,7 +42,7 @@ const projectsData = [
       es: "Product & Technical Lead, Unity Developer",
       en: "Product & Technical Lead, Unity Developer"
     },
-    image: "images/myPics/poblarte-screenshot.jpg",
+    image: "images/myPics/poblarte-screenshot.png",
     links: {
       github: null,
       itchio: null,
@@ -71,7 +71,7 @@ const projectsData = [
       es: "XR Developer (ITCL)",
       en: "XR Developer (ITCL)"
     },
-    image: "images/myPics/funper-screenshot.webp",
+    image: "images/myPics/funper-screenshot.png",
     links: {
       github: null,
       itchio: null,
@@ -100,7 +100,7 @@ const projectsData = [
       es: "XR Developer (ITCL)",
       en: "XR Developer (ITCL)"
     },
-    image: "images/myPics/genius-screenshot.jpg",
+    image: "images/myPics/genius-screenshot.png",
     links: {
       github: null,
       itchio: null,
