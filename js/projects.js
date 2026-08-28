@@ -288,6 +288,35 @@ const projectsData = [
 
   // ========== PERSONAL ==========
   {
+    id: "bot-horizon",
+    category: "personal",
+    title: {
+      es: "Bot Horizon — Gamificación para bots de Hermes",
+      en: "Bot Horizon — Gamification for Hermes bots"
+    },
+    description: {
+      es: "Plugin que convierte a tus bots de Hermes Agent en un pueblo vivo: ganan XP, suben de nivel y desbloquean logros mientras trabajan.",
+      en: "A plugin that turns your Hermes Agent bots into a living town: they earn XP, level up and unlock badges while doing their real job."
+    },
+    long: {
+      es: "Bot Horizon convierte tu flota de bots de Hermes Agent en un pueblo vivo: cada bot tiene su propia casa que crece con su nivel y puedes ver en tiempo real qué está haciendo (trabajando, hablando, pensando, durmiendo…). Sus rutinas y crons se convierten en misiones, ganan XP por trabajar, suben de nivel (Piedra → Mítico) y desbloquean insignias. Incluye racha diaria, tienda de sombreros, decoraciones y mascotas con bonificaciones. 100% local y gratuito: sin servidores, sin API keys y sin coste de tokens.",
+      en: "Bot Horizon turns your Hermes Agent bot fleet into a living town: every bot gets its own house that grows with its level, and you can watch live what each bot is doing (working, talking, thinking, sleeping…). Their routines and crons become quests, they earn XP for working, level up (Stone → Mythic) and unlock badges. Includes a daily streak, a store with hats, decorations and pets with bonuses. 100% local and free: no servers, no API keys and no token cost."
+    },
+    year: "2026",
+    role: {
+      es: "Creador & Desarrollador",
+      en: "Creator & Developer"
+    },
+    image: "images/myPics/bot-horizon-banner.jpg",
+    links: {
+      github: "https://github.com/DakkuaDev/hermes-bot-horizon",
+      itchio: null,
+      steam: null,
+      external: null
+    },
+    tags: ["Hermes Agent", "Plugin", "Gamification", "Automation"]
+  },
+  {
     id: "photomask",
     category: "personal",
     title: {
