@@ -13,7 +13,7 @@
 //   year: string
 //   role: { es, en }
 //   image: path or "images/myPics/logo-2.png" as placeholder
-//   links: { github, itchio, steam, external } — set null if not available
+//   links: { github, itchio, steam, external, website } — set null if not available
 //   tags: array of strings (max 4 — renderer also slices to 4)
 //
 // Filters use `category`. Renderer groups by category for "all",
@@ -288,6 +288,36 @@ const projectsData = [
 
   // ========== PERSONAL ==========
   {
+    id: "nookling",
+    category: "personal",
+    title: {
+      es: "Nookling: hogar idle acogedor",
+      en: "Nookling: A Cozy Idle Home"
+    },
+    description: {
+      es: "Juego idle acogedor para móviles: toca para crear Botones, contrata ayudantes y convierte una habitación vacía en tu pequeño hogar.",
+      en: "A cozy mobile idle game: tap to make Buttons, hire helpers and turn an empty room into your own tiny home."
+    },
+    long: {
+      es: "Mi juego móvil publicado en Google Play. Decora cuatro hogares con muebles, plantas y mascotas; los pequeños ayudantes siguen trabajando mientras estás fuera. Acceso anticipado, con compras opcionales y anuncios con recompensa que decides ver.",
+      en: "My mobile game, now available on Google Play. Decorate four homes with furniture, plants and pets; little helpers keep working while you're away. In early access, with optional in-app purchases and rewarded ads you choose to watch."
+    },
+    year: "2026",
+    role: {
+      es: "Creador & Desarrollador",
+      en: "Creator & Developer"
+    },
+    image: "images/myPics/nookling-gameplay.gif",
+    links: {
+      github: null,
+      itchio: null,
+      steam: null,
+      external: "https://play.google.com/store/apps/details?id=com.dakkua.nookling&hl=es_419",
+      website: "https://dakkuadev.github.io/nookling-website/"
+    },
+    tags: ["Unity", "Mobile", "Idle Game", "Android"]
+  },
+  {
     id: "bot-horizon",
     category: "personal",
     title: {
@@ -530,6 +560,10 @@ function projectCard(project, lang) {
   }
   if (project.links.external) {
     linksHtml += `<a href="${project.links.external}" target="_blank" class="project-link external" title="${lang === 'es' ? 'Ver proyecto' : 'View project'}"><i class="fa fa-external-link"></i></a>`;
+  }
+  if (project.links.website) {
+    const websiteLabel = (i18n[lang] && i18n[lang]["projects.website"]) || "Game website";
+    linksHtml += `<a href="${project.links.website}" target="_blank" rel="noopener noreferrer" class="project-link website" title="${websiteLabel}"><i class="fa fa-globe"></i></a>`;
   }
 
   // Tags — max 4

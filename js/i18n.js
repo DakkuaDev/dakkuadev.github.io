@@ -78,6 +78,10 @@ const i18n = {
     "events.title": "Eventos Organizados",
     "events.gamedevs25": "Encuentro GameDevs Asturias 2025",
     "events.ggj26": "Global Game Jam Asturias 2026",
+    "events.ggj27": "Global Game Jam 2027 — GameDevs Asturias x ESDAC",
+    "events.ggj27_date": "ESDAC Asturias · 29–31 enero 2027 · 18+ · Plazas limitadas",
+    "events.ggj27_detail": "Jam presencial abierta a todo el mundo (mayores de 18 años), organizada y mentorizada por GameDevs Asturias junto a ESDAC. Inicio: viernes 29 de enero a las 16:00; cierre: domingo 31 a las 20:00. Capacidad máxima: 30 personas.",
+    "events.ggj27_link": "Detalles e inscripción en Global Game Jam →",
     "events.gamedevs26": "Encuentro GameDevs Asturias 2026",
     "events.cometcon26": "Convocatoria Indie — CometCon 2026",
     "events.gamedevs_url": "https://www.instagram.com/gamedevs.asturias/",
@@ -94,6 +98,7 @@ const i18n = {
     "projects.github": "GitHub",
     "projects.itchio": "itch.io",
     "projects.view": "Ver proyecto",
+    "projects.website": "Web del juego",
     "projects.read_more": "Leer más",
     "projects.read_less": "Leer menos",
     "projects.empty": "No hay proyectos en esta categoría.",
@@ -198,6 +203,10 @@ const i18n = {
     "events.title": "Events Organized",
     "events.gamedevs25": "GameDevs Asturias Meetup 2025",
     "events.ggj26": "Global Game Jam Asturias 2026",
+    "events.ggj27": "Global Game Jam 2027 — GameDevs Asturias x ESDAC",
+    "events.ggj27_date": "ESDAC Asturias · 29–31 January 2027 · Ages 18+ · Limited places",
+    "events.ggj27_detail": "In-person jam open to everyone aged 18+, organized and mentored by GameDevs Asturias with ESDAC. Starts Friday, January 29 at 16:00; ends Sunday, January 31 at 20:00. Maximum capacity: 30 participants.",
+    "events.ggj27_link": "Event details and registration on Global Game Jam →",
     "events.gamedevs26": "GameDevs Asturias Meetup 2026",
     "events.cometcon26": "Indie Call — CometCon 2026",
     "events.gamedevs_url": "https://www.instagram.com/gamedevs.asturias/",
@@ -214,6 +223,7 @@ const i18n = {
     "projects.github": "GitHub",
     "projects.itchio": "itch.io",
     "projects.view": "View project",
+    "projects.website": "Game website",
     "projects.read_more": "Read more",
     "projects.read_less": "Read less",
     "projects.empty": "No projects in this category.",
@@ -314,8 +324,8 @@ function switchLang(lang) {
   // Update typewriter rotating text
   const tw = document.querySelector(".txt-rotate");
   if (tw) {
-    const esRoles = ['"XR Developer"', '"Product Owner"', '"Unity3D · C# .NET"'];
-    const enRoles = ['"XR Developer"', '"Product Owner"', '"Unity3D · C# .NET"'];
+    const esRoles = ['"GameDev"', '"Unity3D & C# (.NET)"', '"VR & AR Experiences"'];
+    const enRoles = ['"GameDev"', '"Unity3D & C# (.NET)"', '"VR & AR Experiences"'];
     tw.setAttribute("data-rotate", `[${lang === "es" ? esRoles.join(",") : enRoles.join(",")}]`);
     // Re-initialize if TxtRotate exists
     if (typeof TxtRotate === "function" && tw.dataset.period) {
@@ -331,22 +341,22 @@ function updateMetaTags(lang) {
   
   if (metaTitle) {
     metaTitle.content = lang === "es" 
-      ? "Daniel Guerra Gallardo — XR Developer & Product Owner"
-      : "Daniel Guerra Gallardo — XR Developer & Product Owner";
+      ? "Daniel Guerra Gallardo — GameDev | Unity3D & C# (.NET) | VR & AR Experiences"
+      : "Daniel Guerra Gallardo — GameDev | Unity3D & C# (.NET) | VR & AR Experiences";
   }
   if (metaDesc) {
     metaDesc.content = lang === "es"
-      ? "Portfolio de Daniel Guerra, XR Developer y Product Owner especializado en Unity3D, VR/AR/XR, con experiencia en gestión de proyectos (Project Manager)."
-      : "Daniel Guerra's portfolio — XR Developer & Product Owner specialized in Unity3D, VR/AR/XR, with project management experience (Project Manager).";
+      ? "Portfolio de Daniel Guerra — GameDev | Unity3D & C# (.NET) | VR & AR Experiences. Desarrollador de videojuegos Unity y creador de experiencias inmersivas VR/AR."
+      : "Daniel Guerra's portfolio — GameDev | Unity3D & C# (.NET) | VR & AR Experiences. Unity game developer and immersive VR/AR creator.";
   }
   if (metaOgDesc) {
     metaOgDesc.content = lang === "es"
-      ? "Portfolio de Daniel Guerra, XR Developer y Product Owner especializado en Unity3D, VR/AR/XR, con experiencia en gestión de proyectos (Project Manager)."
-      : "Daniel Guerra's portfolio — XR Developer & Product Owner specialized in Unity3D, VR/AR/XR, with project management experience (Project Manager).";
+      ? "Portfolio de Daniel Guerra — GameDev | Unity3D & C# (.NET) | VR & AR Experiences. Desarrollador de videojuegos Unity y creador de experiencias inmersivas VR/AR."
+      : "Daniel Guerra's portfolio — GameDev | Unity3D & C# (.NET) | VR & AR Experiences. Unity game developer and immersive VR/AR creator.";
   }
   document.title = lang === "es"
-    ? "Daniel Guerra Gallardo — XR Developer & Product Owner"
-    : "Daniel Guerra Gallardo — XR Developer & Product Owner";
+    ? "Daniel Guerra Gallardo — GameDev | Unity3D & C# (.NET) | VR & AR Experiences"
+    : "Daniel Guerra Gallardo — GameDev | Unity3D & C# (.NET) | VR & AR Experiences";
 }
 
 // Initialize on page load
